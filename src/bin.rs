@@ -81,7 +81,7 @@ mod tests {
 
     #[test]
     fn a_folder_survives_the_bin_and_comes_back_whole() {
-        let base = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("target/bin-test-{}", std::process::id()));
+        let base = std::env::current_dir().unwrap().join(format!("bin-test-{}", std::process::id()));
         let folder = base.join("Söme földer ✨");
         fs::create_dir_all(folder.join("inside")).unwrap();
         fs::write(folder.join("inside/note.txt"), "keep me").unwrap();
