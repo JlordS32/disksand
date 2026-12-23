@@ -1,0 +1,16 @@
+[package]
+name = "disksand"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+macroquad = { version = "0.4.16", default-features = false }
+trash = "5.4.2"
+
+[profile.release]
+lto = true
+strip = true
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.15", default-features = false }
