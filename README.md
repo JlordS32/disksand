@@ -2,9 +2,17 @@
 
 See what is filling your disk. A folder pours in as coloured sand, and bigger things make bigger piles. Then pick fire, acid, dynamite, a black hole or a sandworm, and destroy what you don't need. It goes to the Recycle Bin, and undo brings it back.
 
+![A sandworm eating a pile of blue sand](docs/worm.png)
+
+## Get it
+
+[Download the latest version](https://github.com/JlordS32/disksand/releases/latest) for Windows 10 or 11, unzip it and open `disksand.exe`. There is nothing to install.
+
+Windows may warn you about an unknown publisher, because the app isn't signed. Choose **More info**, then **Run anyway**. The release is built by GitHub from the code in this repo.
+
 ## Use it
 
-Open `disksand.exe`. It starts with your Downloads folder. Choose another folder with the button at the top, or drop one on the window.
+It starts with your Downloads folder. Choose another folder with the button at the top, or drop one on the window.
 
 | To do this | Do this |
 | --- | --- |
@@ -29,6 +37,8 @@ F1 shows the help and your badges.
 - It refuses Windows, Program Files, app data, your home folder and the main folders in it, such as Documents and Pictures. It also refuses itself.
 - It doesn't follow links. OneDrive files that are only in the cloud count as zero.
 
+![Disk sand asking before it destroys a 5 GB file](docs/asks-first.png)
+
 You get the space back when you empty the Recycle Bin yourself. Disk sand never empties it.
 
 The Junk view lists old installers in Downloads, unfinished downloads, crash dumps, and folders that developer tools can make again, such as `node_modules`. It is a guess, so look before you destroy.
@@ -42,8 +52,8 @@ You need [Rust](https://rustup.rs).
     cargo test --release
     cargo build --release
 
-On Linux, install the ALSA headers first (`libasound2-dev` on Ubuntu).
+It is made for Windows. It also builds and runs on Linux, where things go to the Trash. Install the ALSA headers first (`libasound2-dev` on Ubuntu).
 
 ## Licence
 
-The code is MIT. The font is Fredoka under the SIL Open Font License, see `assets/FONT-LICENSE.txt`.
+The code is MIT. The font is Fredoka under the SIL Open Font License, see `assets/FONT-LICENSE.txt`. The packages it uses are listed in `THIRD-PARTY-LICENSES.txt`.

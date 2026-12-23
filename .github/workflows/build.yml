@@ -16,4 +16,5 @@ jobs:
             target/release/disksand.exe
             README.md
             LICENSE
+            THIRD-PARTY-LICENSES.txt
             assets/FONT-LICENSE.txt

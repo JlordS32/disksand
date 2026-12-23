@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches Cargo.toml
+        shell: bash
+        run: grep -qx "version = \"${TAG#v}\"" Cargo.toml
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - name: Pack
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory "Disk sand" | Out-Null
+          Copy-Item target/release/disksand.exe, README.md, LICENSE, THIRD-PARTY-LICENSES.txt, assets/FONT-LICENSE.txt "Disk sand"
+          Compress-Archive "Disk sand" "disksand-windows-$($env:TAG.TrimStart('v')).zip"
+      - name: Publish
+        shell: bash
+        run: gh release create "$TAG" disksand-windows-*.zip --verify-tag --title "Disk sand ${TAG#v}" --notes-file docs/release-notes.md
