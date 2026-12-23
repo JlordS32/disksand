@@ -63,6 +63,7 @@ pub struct Worm {
     pile: usize,
     heading: f32,
     target: Option<(f32, f32)>,
+    hunting: u32,
     leaving: bool,
 }
 
@@ -147,7 +148,7 @@ impl Sand {
             let start = if from_left { -radius * 2.0 } else { WIDTH as f32 + radius * 2.0 };
             let heading = if from_left { 0.0 } else { TAU / 2.0 };
             let body = vec![(start, HEIGHT as f32 * 0.7)];
-            self.worms.push(Worm { body, radius, pile, heading, target: None, leaving: false });
+            self.worms.push(Worm { body, radius, pile, heading, target: None, hunting: 0, leaving: false });
         }
     }
 
@@ -403,12 +404,16 @@ impl Sand {
             let found = (0..self.cells.len()).map(|i| (start + i) % self.cells.len()).find(|&at| self.cells[at] == id);
             worm.target = found.map(|at| ((at % WIDTH) as f32, (at / WIDTH) as f32));
             worm.leaving = found.is_none();
+            worm.hunting = 0;
         }
         let away = (if x < WIDTH as f32 / 2.0 { -200.0 } else { WIDTH as f32 + 200.0 }, HEIGHT as f32 * 0.6);
         let (tx, ty) = worm.target.unwrap_or(away);
         let wanted = (ty - y).atan2(tx - x);
         let turn = (wanted - worm.heading + TAU * 1.5).rem_euclid(TAU) - TAU / 2.0;
-        worm.heading += turn.clamp(-0.12, 0.12);
+        // It turns tighter the longer it hunts, or it could circle its food forever.
+        worm.hunting += 1;
+        let agility = 0.12 + worm.hunting.saturating_sub(60) as f32 * 0.004;
+        worm.heading += turn.clamp(-agility, agility);
         let speed = 1.6 + worm.radius * 0.05;
         let head = (x + worm.heading.cos() * speed, y + worm.heading.sin() * speed);
         worm.body.insert(0, head);
@@ -587,6 +592,19 @@ mod tests {
             assert!(!sand.busy(), "{tool:?} should finish");
             assert!(sand.piles[1].gone, "{tool:?} should mark the pile gone");
             assert_eq!([0, 1, 2].map(|pile| count(&sand, pile)), [18_000, 0, 18_000], "{tool:?}");
+        }
+    }
+
+    #[test]
+    fn a_worm_never_circles_food_it_cannot_reach() {
+        for sizes in [vec![125, 51, 30, 19, 14, 10, 9, 7, 6], vec![90, 10], vec![5, 95], vec![1, 1, 1]] {
+            for pile in 0..sizes.len().min(4) {
+                let mut sand = settled(&sizes);
+                sand.destroy(pile, Tool::Worm, 0, 0);
+                run(&mut sand, 9000);
+                assert!(!sand.busy(), "pile {pile} of {sizes:?} should be eaten");
+                assert_eq!(count(&sand, pile), 0);
+            }
         }
     }
 
