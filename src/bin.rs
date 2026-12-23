@@ -60,7 +60,13 @@ fn reason(error: trash::Error) -> String {
     match error {
         trash::Error::Os { description, .. } => {
             let text = description.trim_start_matches("windows error: ");
-            text.rsplit_once(": ").map_or(text, |(_, last)| last).to_string()
+            let text = text.rsplit_once(": ").map_or(text, |(_, last)| last).trim();
+            // Some codes come without words, which leaves only "(0x...)".
+            if text.is_empty() || text.starts_with('(') {
+                format!("the system refused {text}").trim_end().to_string()
+            } else {
+                text.to_string()
+            }
         }
         trash::Error::RestoreCollision { .. } => "something with the same name is already there".to_string(),
         trash::Error::CouldNotAccess { .. } => "it's in use, or you aren't allowed to move it".to_string(),

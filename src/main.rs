@@ -52,7 +52,7 @@ fn window() -> Conf {
 #[macroquad::main(window)]
 async fn main() {
     report_crashes();
-    platform::accept_drops();
+    platform::prepare_window();
     let mut app = app::App::new().await;
     if let Some(folder) = starting_folder() {
         app.open(folder);

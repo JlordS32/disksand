@@ -1,29 +1,49 @@
 # Disk sand
 
-See what is filling a folder. Everything in it pours in as coloured sand, and bigger things make bigger piles. Hold the mouse on a pile to burn it, which moves it to the Recycle Bin.
-
-This is an early prototype.
+See what is filling your disk. A folder pours in as coloured sand, and bigger things make bigger piles. Then pick fire, acid, dynamite, a black hole or a sandworm, and destroy what you don't need. It goes to the Recycle Bin, and undo brings it back.
 
 ## Use it
 
-Open `disksand.exe`. It starts with your Downloads folder. Use **Choose folder** for another one, or drag a folder onto the exe file.
+Open `disksand.exe`. It starts with your Downloads folder. Choose another folder with the button at the top, or drop one on the window.
 
-- Move the mouse over a pile to see its name and size.
-- Hold the mouse for a second and a half to burn it. Let go early to cancel.
-- Space comes back when you empty the Recycle Bin. To undo a burn, restore the item from the bin.
+| To do this | Do this |
+| --- | --- |
+| Look inside a folder | Double-click its pile. Backspace goes back |
+| Destroy a pile | Pick a tool, then hold the mouse on the pile for about a second |
+| Undo | Ctrl+Z, as many times as you like while the app is open |
+| Find the biggest files, or likely junk | The buttons at the top, or Tab |
+| Colour by kind or by age | C |
+| Push the sand | Drag with the right mouse button, press Space, or shake the window |
+| Open it in its folder, or copy its path | Right-click the pile |
+| Hide the names, then save a picture | H, then P |
+| Count again | F5 |
 
-## What it will not do
+F1 shows the help and your badges.
 
-- It never deletes anything for good. If the Recycle Bin refuses an item, the item stays where it is.
-- It will not burn Windows, Program Files, app data or your home folder.
-- It will not burn the grey pile, which is all the smaller things together.
-- It does not follow links. OneDrive files that are only in the cloud count as zero.
+## How it keeps your files safe
 
-## Build
+- Nothing is ever deleted for good. Things move to the Recycle Bin, and if the bin can't take something, it stays where it is.
+- No tool is picked when the app opens. A pile is only destroyed if you press on it and keep holding on that same pile.
+- It asks first for anything of 1 GB or more, anything with 200 or more files, and anything with pictures or documents in it.
+- It counts a pile again just before moving it. If anything changed since you saw it, it stays.
+- It refuses Windows, Program Files, app data, your home folder and the main folders in it, such as Documents and Pictures. It also refuses itself.
+- It doesn't follow links. OneDrive files that are only in the cloud count as zero.
 
-    cargo test
+You get the space back when you empty the Recycle Bin yourself. Disk sand never empties it.
+
+The Junk view lists old installers in Downloads, unfinished downloads, crash dumps, and folders that developer tools can make again, such as `node_modules`. It is a guess, so look before you destroy.
+
+It makes no network connections. Its settings and badges are in `%APPDATA%\Disk sand`.
+
+## Build it
+
+You need [Rust](https://rustup.rs).
+
+    cargo test --release
     cargo build --release
+
+On Linux, install the ALSA headers first (`libasound2-dev` on Ubuntu).
 
 ## Licence
 
-The code is MIT. The font is JetBrains Mono under the SIL Open Font License, see `assets/FONT-LICENSE.txt`.
+The code is MIT. The font is Fredoka under the SIL Open Font License, see `assets/FONT-LICENSE.txt`.

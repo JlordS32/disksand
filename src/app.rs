@@ -395,7 +395,10 @@ impl App {
     }
 
     fn read_keys(&mut self) {
-        let control = is_key_down(KeyCode::LeftControl) || is_key_down(KeyCode::RightControl);
+        // A quick tap can press and release Control within one frame, so being down isn't enough.
+        let control = [KeyCode::LeftControl, KeyCode::RightControl]
+            .into_iter()
+            .any(|key| is_key_down(key) || is_key_pressed(key) || is_key_released(key));
         let keys = [
             (KeyCode::Key1, Action::Pick(Tool::Fire)),
             (KeyCode::Key2, Action::Pick(Tool::Acid)),
