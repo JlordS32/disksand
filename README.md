@@ -1,8 +1,8 @@
-# Disk sand
+# Disk sand: a disk space analyzer made of falling sand
 
-See what is filling your disk. A folder pours in as coloured sand, and bigger things make bigger piles. Then pick fire, acid, dynamite, a black hole or a sandworm, and destroy what you don't need. It goes to the Recycle Bin, and undo brings it back.
+Disk sand is a free, open source disk space analyzer for Windows. It shows what is taking up space on your PC as falling sand: a folder pours in, and bigger things make bigger piles. Then pick fire, acid, dynamite, a black hole or a sandworm, and destroy what you don't need. It goes to the Recycle Bin, and undo brings it back.
 
-![A sandworm eating a pile of blue sand](docs/worm.png)
+![Disk sand showing a folder as piles of coloured sand, while a sandworm eats a blue pile](docs/worm.png)
 
 ## Get it
 
